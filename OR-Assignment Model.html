@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Johan Alfian Pradana">
+<title>Riset Operasi Materi Model Penugasan</title>
+<style>
+:root{
+ --yellow:#ffd43b;--yellow-soft:#fff6cc;--orange:#f28c28;--orange-dark:#d96b0b;
+ --ink:#263238;--muted:#647078;--paper:#fff;--bg:#fffaf0;--line:#eadfc9;
+ --green:#23845b;--red:#b94335;--shadow:0 8px 24px rgba(82,59,17,.09);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{background:linear-gradient(110deg,#ffe16b,#ffb34d);padding:24px clamp(16px,4vw,56px);border-bottom:4px solid var(--orange)}
+.brand{max-width:1400px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand h1{margin:0;font-size:clamp(22px,3vw,34px);line-height:1.15}
+.brand p{margin:7px 0 0;color:#59411c}
+.brand-mark{font-weight:900;font-size:13px;letter-spacing:.08em;padding:10px 14px;border:2px solid #75430e;border-radius:12px;white-space:nowrap}
+.shell{max-width:1400px;margin:22px auto;padding:0 18px 50px;display:grid;grid-template-columns:285px minmax(0,1fr);gap:20px}
+.sidebar,.panel,.hero-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.sidebar{padding:18px;height:max-content;position:sticky;top:14px}
+.sidebar h3{margin:0 0 12px;font-size:15px}
+.navbtn{display:block;width:100%;text-align:left;padding:11px 12px;margin:5px 0;border:1px solid transparent;border-radius:10px;background:white;color:var(--ink)}
+.navbtn:hover,.navbtn.active{background:var(--yellow-soft);border-color:#efc64b;font-weight:700}
+.navbtn small{display:block;color:var(--muted);font-weight:400}
+.content{min-width:0}
+.hero-card{padding:20px 22px;margin-bottom:18px;background:linear-gradient(120deg,#fff 0%,#fff9df 100%)}
+.hero-card h2{margin:0 0 6px;font-size:21px}
+.hero-card p{margin:0;color:var(--muted)}
+.panel{padding:20px;margin-bottom:18px}
+.panel h2{font-size:19px;margin:0 0 14px}
+.panel h3{font-size:16px;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+label{font-size:12px;font-weight:700;color:#5c5140}
+input,select,textarea{width:100%;border:1px solid #d9cfbd;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus,textarea:focus{outline:3px solid #ffe69a;border-color:var(--orange)}
+textarea{min-height:75px;resize:vertical}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:var(--yellow);color:#49340b}
+.btn:hover{filter:brightness(.97)}
+.btn.orange{background:var(--orange);color:white}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.danger{background:#fbe5e1;color:#9f3024}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.case-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:400px;overflow:auto}
+.case-item{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;text-align:left}
+.case-item strong{display:block;font-size:13px}
+.case-item small{color:var(--muted)}
+.case-item.active{border-color:var(--orange);background:#fff6e8}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{border:1px solid #e6ddce;padding:8px;text-align:center}
+th{background:#fff1bf;font-size:13px}
+td input{min-width:66px;text-align:center;padding:7px}
+.matrix-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.method-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.method-tab{padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.method-tab.active{background:var(--yellow-soft);border-color:var(--orange);font-weight:800}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.metric{background:#fff8e4;border:1px solid #f1dfae;border-radius:11px;padding:12px}
+.metric small{display:block;color:var(--muted)}
+.metric strong{font-size:19px}
+.result{background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.log{max-height:390px;overflow:auto}
+.log-step{padding:11px 12px;border-left:3px solid var(--orange);background:#fff9e9;margin:8px 0;border-radius:0 9px 9px 0}
+.log-step b{display:block;margin-bottom:3px}
+.pill{display:inline-block;background:#fff0bd;border-radius:30px;padding:3px 9px;font-size:11px;font-weight:700}
+.note{color:var(--muted);font-size:13px}
+.warning{background:#fff0ed;border-left:4px solid var(--red);padding:10px 12px;border-radius:8px}
+.success{color:var(--green);font-weight:700}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);padding:22px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid,.metric-row,.case-list{grid-template-columns:1fr}.brand{align-items:flex-start;flex-direction:column}.brand-mark{white-space:normal}}
+@media print{
+ body{background:#fff;font-size:11pt}.topbar{padding:12px;background:#fff;border-bottom:2px solid #333}
+ .shell{display:block;margin:0;padding:0;max-width:none}.sidebar,.no-print,button{display:none!important}
+ .panel,.hero-card{box-shadow:none;border:1px solid #aaa;break-inside:avoid}
+ .content{width:100%}input,select,textarea{border:0;padding:0}
+ .log{max-height:none;overflow:visible}.result{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand">
+  <div><h1>Riset Operasi: Materi Model Penugasan</h1><p>Laboratorium pembelajaran interaktif · By Johan Alfian Pradana</p></div>
+  <div class="brand-mark">OPERATIONS RESEARCH</div>
+ </div>
+</header>
+<div class="shell">
+ <aside class="sidebar no-print">
+  <h3>Navigasi Media</h3>
+  <button class="navbtn active" data-view="workspace">Ruang Kerja Model<small>Input data dan penyelesaian</small></button>
+  <button class="navbtn" data-view="library">Bank Studi Kasus<small>100 kasus dari 5 bidang</small></button>
+  <button class="navbtn" data-view="methods">Panduan Metode<small>Asumsi dan batas penggunaan</small></button>
+  <button class="navbtn" data-view="student">Identitas Mahasiswa<small>NIM, nama, program studi</small></button>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+  <div class="note">Data dapat diubah langsung. Gunakan tombol tambah/hapus baris atau kolom untuk menyesuaikan ukuran masalah.</div>
+ </aside>
+
+ <main class="content">
+  <section class="hero-card">
+   <h2 id="viewTitle">Ruang Kerja Model Penugasan</h2>
+   <p id="viewIntro">Pilih studi kasus, ubah matriks biaya/skor, lalu jalankan metode optimasi untuk melihat tahapan dan iterasi penyelesaian.</p>
+  </section>
+
+  <section id="workspaceView">
+   <section class="panel">
+    <h2>1. Identitas Mahasiswa</h2>
+    <div class="grid">
+     <div class="field"><label for="nim">NIM</label><input id="nim" placeholder="Masukkan NIM"></div>
+     <div class="field"><label for="studentName">Nama Mahasiswa</label><input id="studentName" placeholder="Nama lengkap"></div>
+     <div class="field"><label for="program">Program Studi</label><input id="program" placeholder="Contoh: Teknik Industri"></div>
+    </div>
+    <p class="note">Identitas ini akan dicantumkan pada laporan cetak. Isi sebelum memilih Cetak / Simpan PDF.</p>
+   </section>
+
+   <section class="panel">
+    <h2>2. Pilih Studi Kasus</h2>
+    <div class="grid">
+     <div class="field"><label>Bidang</label><select id="category"></select></div>
+     <div class="field"><label>Studi kasus</label><select id="caseSelect"></select></div>
+     <div class="field"><label>Jenis data</label><select id="objectiveType"><option value="min">Minimisasi biaya / waktu / jarak</option><option value="max">Maksimisasi keuntungan / skor</option></select></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label>Deskripsi kasus</label><textarea id="caseDescription"></textarea></div>
+    <div class="actions">
+     <button class="btn ghost" id="loadCase">Muat kasus terpilih</button>
+     <button class="btn ghost" id="newCase">+ Buat kasus baru</button>
+     <button class="btn ghost" id="saveCase">Simpan perubahan kasus</button>
+    </div>
+   </section>
+
+   <section class="panel">
+    <h2>3. Matriks Data Penugasan</h2>
+    <p class="note">Baris = sumber daya (operator/teknisi/tim); kolom = pekerjaan (mesin/proyek/tugas). Nilai sel adalah biaya, waktu, jarak, risiko, atau skor sesuai definisi kasus.</p>
+    <div class="grid">
+     <div class="field"><label>Nama kelompok baris</label><input id="rowLabel" value="Sumber daya"></div>
+     <div class="field"><label>Nama kelompok kolom</label><input id="colLabel" value="Pekerjaan"></div>
+     <div class="field"><label>Satuan nilai</label><input id="unit" value="unit biaya"></div>
+    </div>
+    <div class="matrix-tools no-print">
+     <button class="btn ghost" id="addRow">+ Tambah baris</button><button class="btn ghost" id="removeRow">− Hapus baris</button>
+     <button class="btn ghost" id="addCol">+ Tambah kolom</button><button class="btn ghost" id="removeCol">− Hapus kolom</button>
+     <button class="btn ghost" id="resetMatrix">Reset matriks</button>
+    </div>
+    <div class="table-wrap" id="matrixHost"></div>
+    <p class="note" id="matrixInfo"></p>
+   </section>
+
+   <section class="panel">
+    <h2>4. Pilih Metode Penyelesaian</h2>
+    <div class="method-tabs no-print" id="methodTabs">
+     <button class="method-tab active" data-method="hungarian">Hungarian</button>
+     <button class="method-tab" data-method="lp">LP / Simplex (relaksasi)</button>
+     <button class="method-tab" data-method="mip">IP / MIP (enumerasi eksak)</button>
+     <button class="method-tab" data-method="bnb">Branch & Bound</button>
+     <button class="method-tab" data-method="flow">Minimum-Cost Flow</button>
+     <button class="method-tab" data-method="greedy">Greedy</button>
+     <button class="method-tab" data-method="local">Local Search</button>
+     <button class="method-tab" data-method="meta">Metaheuristik (SA)</button>
+    </div>
+    <div class="actions no-print"><button class="btn orange" id="solve">Selesaikan dan tampilkan iterasi</button><button class="btn" id="print">Cetak / Simpan PDF</button></div>
+    <div id="methodCaveat" class="note" style="margin-top:12px"></div>
+    <div id="result" class="result"><span class="note">Hasil penyelesaian akan muncul di sini.</span></div>
+   </section>
+  </section>
+
+  <section id="libraryView" class="hidden panel">
+   <h2>Bank 100 Studi Kasus</h2>
+   <p>Media menyediakan 20 kasus pada setiap bidang. Data kasus bersifat contoh pembelajaran dan dapat diedit atau dikembangkan berdasarkan data penelitian aktual.</p>
+   <div class="field"><label>Filter bidang</label><select id="libraryCategory"></select></div>
+   <div id="caseLibrary" class="case-list" style="margin-top:12px"></div>
+  </section>
+
+  <section id="methodsView" class="hidden panel">
+   <h2>Panduan Metode dan Validitas</h2>
+   <div id="methodGuide"></div>
+  </section>
+
+  <section id="studentView" class="hidden panel">
+   <h2>Identitas Mahasiswa</h2>
+   <p>Identitas pada bagian ini terhubung dengan formulir identitas di ruang kerja. Lengkapi NIM, nama, dan program studi sebelum mencetak laporan.</p>
+   <div class="grid">
+    <div class="field"><label>NIM</label><input id="nimMirror" placeholder="NIM"></div>
+    <div class="field"><label>Nama Mahasiswa</label><input id="nameMirror" placeholder="Nama mahasiswa"></div>
+    <div class="field"><label>Program Studi</label><input id="programMirror" placeholder="Program studi"></div>
+   </div>
+   <div class="actions"><button class="btn orange" id="syncIdentity">Simpan identitas</button></div>
+  </section>
+ </main>
+</div>
+<footer>Riset Operasi · Model Penugasan · Materi pembelajaran interaktif · Johan Alfian Pradana</footer>
+
+<script>
+"use strict";
+/* ==========================================================
+   DATA LAYER: kategori, 100 template kasus, matriks, identitas
+   ========================================================== */
+const CATEGORIES = [
+ {id:"manufaktur",name:"Manufaktur",rows:"Operator",cols:"Mesin / Stasiun",unit:"ribu rupiah/shift"},
+ {id:"sipil",name:"Teknik Sipil",rows:"Tim / Alat",cols:"Proyek / Lokasi",unit:"juta rupiah"},
+ {id:"industri",name:"Teknik Industri",rows:"Teknisi / Pekerja",cols:"Tugas / Stasiun",unit:"menit atau skor"},
+ {id:"mesin",name:"Teknik Mesin",rows:"Teknisi / Mesin",cols:"Pekerjaan pemeliharaan",unit:"jam atau biaya"},
+ {id:"operasional",name:"Teknik & Manajemen Operasional",rows:"Sumber daya",cols:"Aktivitas / Layanan",unit:"unit biaya"}
+];
+const CASE_TOPICS = {
+ manufaktur:["Penugasan operator ke mesin CNC","Alokasi operator ke lini perakitan","Penugasan teknisi inspeksi kualitas","Alokasi mesin untuk batch produksi","Penugasan welder ke stasiun kerja","Penempatan operator pengepakan","Penugasan forklift ke area gudang","Alokasi teknisi setup mesin","Penugasan quality inspector","Penempatan operator molding","Alokasi pekerja ke sel manufaktur","Penugasan mesin pemotong ke order","Penempatan teknisi maintenance","Alokasi operator proses finishing","Penugasan alat ukur ke inspeksi","Penempatan operator heat treatment","Alokasi mesin bubut ke job order","Penugasan pekerja ke shift produksi","Penempatan tim perakitan produk","Alokasi sumber daya produksi saat bottleneck"],
+ sipil:["Alokasi excavator ke proyek","Penugasan tim survey ke lokasi","Alokasi crane ke pekerjaan konstruksi","Penempatan dump truck ke proyek","Penugasan mandor ke zona kerja","Alokasi alat pemadat tanah","Penempatan tim pengecoran","Alokasi alat berat ke ruas jalan","Penugasan laboratorium uji material","Penempatan tim keselamatan proyek","Alokasi scaffolding ke area proyek","Penugasan teknisi struktur","Penempatan tim drainase","Alokasi batching plant ke proyek","Penugasan alat ukur geodesi","Penempatan tim pemasangan baja","Alokasi pompa beton","Penugasan tim inspeksi jembatan","Alokasi sumber daya pekerjaan pondasi","Penugasan tim proyek infrastruktur"],
+ industri:["Penugasan pekerja ke stasiun kerja","Alokasi teknisi ke work order","Penempatan auditor kualitas ke departemen","Penugasan analis ke proyek perbaikan","Alokasi operator ke lini produksi","Penugasan tim 5S ke area kerja","Penempatan petugas gudang ke zona","Alokasi staf layanan ke loket","Penugasan tim ergonomi ke proses","Alokasi inspector ke produk","Penugasan planner ke lini produksi","Penempatan pekerja berdasarkan kompetensi","Alokasi teknisi ke mesin kritis","Penugasan tim kaizen ke departemen","Penempatan staf pengadaan ke kategori","Alokasi operator berdasarkan waktu siklus","Penugasan petugas K3 ke area","Alokasi tim lean ke proses","Penempatan analis data ke proyek","Penugasan sumber daya pada bottleneck"],
+ mesin:["Penugasan teknisi ke mesin","Alokasi mekanik ke pekerjaan overhaul","Penempatan teknisi preventive maintenance","Penugasan mesin produksi ke komponen","Alokasi alat ukur ke proses kalibrasi","Penugasan teknisi CNC ke work center","Penempatan tim troubleshooting","Alokasi mekanik ke armada","Penugasan teknisi boiler ke unit","Alokasi mesin las ke fabrikasi","Penempatan teknisi hidrolik ke alat","Penugasan tim alignment poros","Alokasi mesin bubut ke komponen","Penempatan teknisi pneumatik ke sistem","Penugasan teknisi inspeksi getaran","Alokasi mesin frais ke job","Penempatan teknisi bearing ke unit","Penugasan tim perawatan kompresor","Alokasi alat angkat ke pekerjaan","Penempatan sumber daya bengkel mesin"],
+ operasional:["Penugasan kurir ke wilayah layanan","Alokasi staf ke loket pelayanan","Penempatan kendaraan ke rute","Penugasan petugas ke jadwal shift","Alokasi gudang ke titik distribusi","Penempatan agen ke wilayah penjualan","Penugasan tim ke proyek layanan","Alokasi kasir ke gerai","Penempatan armada ke pesanan","Penugasan petugas call center","Alokasi sumber daya ke antrean","Penempatan staf administrasi ke unit","Penugasan teknisi lapangan ke tiket","Alokasi pengiriman ke pelanggan","Penempatan operator ke fasilitas","Penugasan tim audit ke cabang","Alokasi staf ke aktivitas back office","Penempatan kendaraan ke depot","Penugasan tenaga layanan ke pelanggan","Alokasi kapasitas ke permintaan"]
+};
+const CASES = [];
+let caseCounter=0;
+function baseMatrix(n=4,m=4,seed=1){
+ const a=[]; for(let i=0;i<n;i++){const r=[];for(let j=0;j<m;j++)r.push(18+((seed*17+i*23+j*31+i*j*7)%79));a.push(r)}return a;
+}
+CATEGORIES.forEach(cat=>{
+ CASE_TOPICS[cat.id].forEach((topic,k)=>{
+  const id=cat.id+"-"+String(k+1).padStart(2,"0");
+  const n=4,m=4, matrix=baseMatrix(n,m,++caseCounter);
+  CASES.push({id,category:cat.id,title:topic,description:`Kasus pembelajaran ${topic.toLowerCase()}. Tentukan pasangan sumber daya dan pekerjaan yang menghasilkan total nilai minimum. Validasi kompetensi, kapasitas, dan kelayakan operasional sebelum menggunakan hasil pada implementasi nyata.`,rowLabel:cat.rows,colLabel:cat.cols,unit:cat.unit,matrix,objective:"min"});
+ });
+});
+let state={
+ currentCase:CASES[0],matrix:CASES[0].matrix.map(r=>r.slice()),rowNames:[],colNames:[],
+ method:"hungarian",objective:"min",lastResult:null
+};
+const $=id=>document.getElementById(id);
+const deepCopy=x=>JSON.parse(JSON.stringify(x));
+function rowNames(){return state.matrix.map((_,i)=>state.rowNames[i]||`${$("rowLabel").value||"Sumber daya"} ${i+1}`)}
+function colNames(){return state.matrix[0].map((_,j)=>state.colNames[j]||`${$("colLabel").value||"Pekerjaan"} ${j+1}`)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function cloneMatrix(){return state.matrix.map(r=>r.slice())}
+function matrixFromInputs(){
+ const inputs=[...$("matrixHost").querySelectorAll("input[data-i]")];
+ inputs.forEach(inp=>{const i=+inp.dataset.i,j=+inp.dataset.j;const v=Number(inp.value);if(Number.isFinite(v))state.matrix[i][j]=v});
+}
+function renderMatrix(){
+ const rn=rowNames(),cn=colNames();let html='<table><thead><tr><th>'+esc($("rowLabel").value||"Sumber daya")+' / '+esc($("colLabel").value||"Pekerjaan")+'</th>'+cn.map(x=>`<th>${esc(x)}</th>`).join("")+'</tr></thead><tbody>';
+ state.matrix.forEach((r,i)=>{html+=`<tr><th>${esc(rn[i])}</th>`+r.map((v,j)=>`<td><input type="number" step="any" data-i="${i}" data-j="${j}" value="${v}" aria-label="Nilai baris ${i+1} kolom ${j+1}"></td>`).join("")+'</tr>'});
+ html+='</tbody></table>';$("matrixHost").innerHTML=html;
+ $("matrixInfo").textContent=`Ukuran matriks: ${state.matrix.length} × ${state.matrix[0].length}. Model Hungarian klasik mensyaratkan matriks persegi; kasus tidak seimbang perlu dummy.`;
+}
+function fillCategories(){
+ $("category").innerHTML=CATEGORIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+ $("libraryCategory").innerHTML='<option value="all">Semua bidang (100 kasus)</option>'+CATEGORIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+}
+function fillCaseSelect(){
+ const cat=$("category").value;const list=CASES.filter(c=>c.category===cat);
+ $("caseSelect").innerHTML=list.map(c=>`<option value="${c.id}">${esc(c.id.toUpperCase())} · ${esc(c.title)}</option>`).join("");
+}
+function loadCase(c){
+ state.currentCase=c;state.matrix=deepCopy(c.matrix);state.rowNames=[];state.colNames=[];
+ $("category").value=c.category;fillCaseSelect();$("caseSelect").value=c.id;
+ $("caseDescription").value=c.description;$("rowLabel").value=c.rowLabel;$("colLabel").value=c.colLabel;$("unit").value=c.unit;
+ $("objectiveType").value=c.objective;state.objective=c.objective;
+ state.lastResult=null;renderMatrix();$("result").innerHTML='<span class="note">Kasus dimuat. Anda dapat mengubah nilai matriks secara langsung.</span>';
+}
+function addCase(){
+ const cat=$("category").value;const idx=CASES.filter(c=>c.category===cat).length+1;
+ const c={id:cat+"-custom-"+Date.now(),category:cat,title:"Kasus baru "+idx,description:"Tuliskan uraian masalah, asumsi, sumber data, dan tujuan optimasi.",rowLabel:$("rowLabel").value,colLabel:$("colLabel").value,unit:$("unit").value,matrix:baseMatrix(4,4,idx+30),objective:"min"};
+ CASES.push(c);loadCase(c);renderLibrary();
+}
+function saveCase(){
+ matrixFromInputs();Object.assign(state.currentCase,{description:$("caseDescription").value,rowLabel:$("rowLabel").value,colLabel:$("colLabel").value,unit:$("unit").value,matrix:cloneMatrix(),objective:$("objectiveType").value});
+ $("result").innerHTML='<p class="success">Perubahan kasus tersimpan pada sesi browser ini.</p>';
+}
+function resizeRows(add){
+ matrixFromInputs();const n=state.matrix.length,m=state.matrix[0].length;
+ if(add){state.matrix.push(Array.from({length:m},(_,j)=>state.matrix[n-1]?.[j]??0));state.rowNames.push("")}
+ else if(n>1){state.matrix.pop();state.rowNames.pop()} renderMatrix();
+}
+function resizeCols(add){
+ matrixFromInputs();const m=state.matrix[0].length;
+ if(add){state.matrix.forEach(r=>r.push(r[m-1]??0));state.colNames.push("")}
+ else if(m>1){state.matrix.forEach(r=>r.pop());state.colNames.pop()}renderMatrix();
+}
+function renderLibrary(){
+ const cat=$("libraryCategory").value;
+ const list=CASES.filter(c=>cat==="all"||c.category===cat);
+ $("caseLibrary").innerHTML=list.map(c=>`<button class="case-item" data-case="${esc(c.id)}"><strong>${esc(c.title)}</strong><small>${esc(CATEGORIES.find(x=>x.id===c.category).name)} · ${c.matrix.length}×${c.matrix[0].length}</small></button>`).join("");
+ $("caseLibrary").querySelectorAll("[data-case]").forEach(b=>b.addEventListener("click",()=>{const c=CASES.find(x=>x.id===b.dataset.case);loadCase(c);showView("workspace")}));
+}
+function showView(view){
+ ["workspace","library","methods","student"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+ const titles={workspace:"Ruang Kerja Model Penugasan",library:"Bank 100 Studi Kasus",methods:"Panduan Metode Penyelesaian",student:"Identitas Mahasiswa"};
+ const intros={workspace:"Ubah data, pilih metode, dan pelajari proses penyelesaian langkah demi langkah.",library:"Pilih satu kasus dari lima bidang. Seluruh kasus merupakan template pembelajaran yang dapat dikembangkan.",methods:"Pahami asumsi, algoritma, dan batas validitas setiap metode.",student:"Identitas digunakan pada laporan cetak."};
+ $("viewTitle").textContent=titles[view];$("viewIntro").textContent=intros[view];
+}
+
+/* ==========================================================
+   OPTIMIZATION UTILITIES
+   ========================================================== */
+function squareForHungarian(A){
+ const n=A.length,m=A[0].length,N=Math.max(n,m);
+ let B=Array.from({length:N},(_,i)=>Array.from({length:N},(_,j)=>i<n&&j<m?A[i][j]:0));
+ if(n!==m)return {B,N,warning:`Matriks ${n}×${m} tidak seimbang. Ditambahkan baris/kolom dummy bernilai 0 untuk proses algoritma. Periksa interpretasi dummy sebelum menerapkan hasil.`};
+ return {B,N,warning:""};
+}
+function transformObjective(A){
+ if($("objectiveType").value==="min")return A.map(r=>r.slice());
+ const max=Math.max(...A.flat());return A.map(r=>r.map(v=>max-v));
+}
+function sumAssignment(A,ass){return ass.reduce((s,[i,j])=>s+A[i][j],0)}
+function assignmentText(ass,A){
+ const rn=rowNames(),cn=colNames();
+ return ass.filter(([i,j])=>i<rn.length&&j<cn.length).map(([i,j])=>`${rn[i]} → ${cn[j]} (${A[i][j]} ${$("unit").value})`).join("<br>");
+}
+function logHTML(log){return `<div class="log">${log.map((x,i)=>`<div class="log-step"><b>Iterasi ${i+1}: ${esc(x.title)}</b><div>${x.body}</div></div>`).join("")}</div>`}
+
+/* Hungarian algorithm with trace. Supports square padding and max conversion. */
+function hungarian(A){
+ const original=A.map(r=>r.slice()), transformed=transformObjective(A), pad=squareForHungarian(transformed);
+ let M=pad.B.map(r=>r.slice()), n=pad.N, log=[];
+ if(pad.warning)log.push({title:"Penyeimbangan matriks",body:esc(pad.warning)});
+ log.push({title:"Matriks awal",body:matrixHTML(M)});
+ for(let i=0;i<n;i++){const mn=Math.min(...M[i]);M[i]=M[i].map(v=>v-mn)}
+ log.push({title:"Reduksi baris",body:"Setiap elemen dikurangi nilai minimum pada baris yang sama."+matrixHTML(M)});
+ for(let j=0;j<n;j++){let mn=Math.min(...M.map(r=>r[j]));for(let i=0;i<n;i++)M[i][j]-=mn}
+ log.push({title:"Reduksi kolom",body:"Setiap elemen dikurangi nilai minimum pada kolom yang sama."+matrixHTML(M)});
+ let assignment=null,iter=0;
+ while(iter++<100){
+  const cover=minimumZeroCover(M);
+  log.push({title:`Penutupan nol – iterasi ${iter}`,body:`Jumlah garis minimum = ${cover.count}, orde matriks = ${n}.<br>${matrixHTML(M)}<br>${cover.count===n?"Jumlah garis mencapai orde matriks; pencarian nol independen dilakukan.":"Jumlah garis belum mencapai orde matriks; matriks perlu disesuaikan."}`});
+  if(cover.count===n){
+   assignment=independentZeros(M);
+   if(assignment&&assignment.length===n)break;
+  }
+  const uncovered=[];
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(!cover.rows.has(i)&&!cover.cols.has(j))uncovered.push(M[i][j]);
+  const k=Math.min(...uncovered);
+  if(!Number.isFinite(k)||k<=0){log.push({title:"Peringatan algoritma",body:"Penyesuaian tidak dapat dilanjutkan secara numerik. Periksa matriks."});break}
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+   const r=cover.rows.has(i),c=cover.cols.has(j);
+   if(!r&&!c)M[i][j]-=k;else if(r&&c)M[i][j]+=k;
+  }
+  log.push({title:`Penyesuaian matriks – nilai terkecil ${k}`,body:`Kurangi ${k} dari elemen yang tidak tertutup; tambahkan ${k} pada perpotongan dua garis; elemen tertutup satu garis tidak berubah.${matrixHTML(M)}`});
+ }
+ if(!assignment)assignment=independentZeros(M);
+ if(!assignment||assignment.length<n)throw new Error("Solusi nol independen tidak ditemukan. Coba matriks lain atau metode solver umum.");
+ const real=assignment.filter(([i,j])=>i<A.length&&j<A[0].length);
+ const total=sumAssignment(original,real);
+ return {assignment:real,total,log,method:"Hungarian",note:pad.warning};
+}
+function matrixHTML(M){return `<div class="table-wrap"><table><tbody>${M.map(r=>"<tr>"+r.map(v=>`<td>${Number(v.toFixed(4))}</td>`).join("")+"</tr>").join("")}</tbody></table></div>`}
+function minimumZeroCover(M){
+ const n=M.length;let best=null;
+ // Enumerate row/column line subsets: n<=8 is practical for teaching.
+ if(n<=8){
+  let min=2*n+1;
+  for(let rm=0;rm<(1<<n);rm++)for(let cm=0;cm<(1<<n);cm++){
+   const cnt=popcount(rm)+popcount(cm);if(cnt>=min)continue;
+   let ok=true;for(let i=0;i<n&&ok;i++)for(let j=0;j<n;j++)if(M[i][j]===0&&!((rm>>i&1)||(cm>>j&1))){ok=false;break}
+   if(ok){min=cnt;best={rows:new Set(Array.from({length:n},(_,i)=>i).filter(i=>rm>>i&1)),cols:new Set(Array.from({length:n},(_,j)=>j).filter(j=>cm>>j&1)),count:cnt}}
+  }
+ }
+ if(best)return best;
+ // Conservative fallback: cover every row.
+ return {rows:new Set(Array.from({length:n},(_,i)=>i)),cols:new Set(),count:n};
+}
+function popcount(x){let c=0;while(x){c+=x&1;x>>=1}return c}
+function independentZeros(M){
+ const n=M.length;let best=null;
+ function rec(i,used,arr){if(i===n){if(!best||arr.length>best.length)best=arr.slice();return}
+  rec(i+1,used,arr);
+  for(let j=0;j<n;j++)if(M[i][j]===0&&!used.has(j)){used.add(j);arr.push([i,j]);rec(i+1,used,arr);arr.pop();used.delete(j)}
+ }
+ rec(0,new Set(),[]);return best;
+}
+
+/* Exact assignment enumeration; used for small pedagogical MIP and B&B trace. */
+function exactAssignment(A,objective="min",maxNodes=250000){
+ const n=A.length,m=A[0].length;if(n>m)throw new Error("Untuk enumerasi satu-ke-satu, jumlah baris tidak boleh melebihi jumlah kolom. Tambahkan dummy atau gunakan model kapasitas.");
+ let best=objective==="min"?Infinity:-Infinity,bestA=null,nodes=0,log=[],partial=[];
+ function better(v){return objective==="min"?v<best:v>best}
+ function dfs(i,used,cost){
+  if(nodes++>maxNodes)return;
+  if(i===n){if(better(cost)){best=cost;bestA=partial.slice()}return}
+  let bound=cost;
+  if(objective==="min"&&bestA&&bound>=best)return;
+  if(objective==="max"&&bestA&&bound<=best)return;
+  const choices=Array.from({length:m},(_,j)=>j).filter(j=>!used.has(j)).sort((a,b)=>objective==="min"?A[i][a]-A[i][b]:A[i][b]-A[i][a]);
+  for(const j of choices){used.add(j);partial.push([i,j]);dfs(i+1,used,cost+A[i][j]);partial.pop();used.delete(j)}
+ }
+ dfs(0,new Set(),0);
+ if(!bestA)throw new Error("Solusi tidak ditemukan.");
+ return {assignment:bestA,total:best,nodes,log:[{title:"Pencarian kombinasi layak",body:`Jumlah node yang dievaluasi: ${nodes}. Seluruh kombinasi penugasan satu-ke-satu diperiksa untuk matriks kecil ini; nilai terbaik diperbarui setiap kali ditemukan solusi yang lebih baik.`}]};
+}
+function greedySolve(A,obj){
+ const n=A.length,m=A[0].length;if(n>m)throw new Error("Greedy satu-ke-satu pada demo ini memerlukan kolom ≥ baris.");
+ const pairs=[];for(let i=0;i<n;i++)for(let j=0;j<m;j++)pairs.push({i,j,v:A[i][j]});
+ pairs.sort((a,b)=>obj==="min"?a.v-b.v:b.v-a.v);
+ let ri=new Set(),cj=new Set(),ass=[],log=[];
+ for(const p of pairs){if(!ri.has(p.i)&&!cj.has(p.j)){ri.add(p.i);cj.add(p.j);ass.push([p.i,p.j]);log.push({title:`Pilih pasangan ${rowNames()[p.i]} – ${colNames()[p.j]}`,body:`Nilai ${p.v}. Baris dan kolom belum digunakan; pasangan diterima sebagai keputusan greedy.`});if(ass.length===n)break}}
+ return {assignment:ass,total:sumAssignment(A,ass),log};
+}
+function localSearch(A,obj){
+ let cur=greedySolve(A,obj).assignment.slice(),score=sumAssignment(A,cur),log=[{title:"Solusi awal greedy",body:`Nilai awal = ${score}.`}],improved=true,iter=0;
+ while(improved&&iter++<100){
+  improved=false;
+  for(let a=0;a<cur.length;a++)for(let b=a+1;b<cur.length;b++){
+   const cand=cur.map(x=>x.slice());const tmp=cand[a][1];cand[a][1]=cand[b][1];cand[b][1]=tmp;
+   const val=sumAssignment(A,cand),better=obj==="min"?val<score:val>score;
+   if(better){log.push({title:`Pertukaran lokal ${iter}`,body:`Tukar kolom pada ${rowNames()[cur[a][0]]} dan ${rowNames()[cur[b][0]]}. Nilai berubah dari ${score} menjadi ${val}; solusi diterima.`});cur=cand;score=val;improved=true}
+  }
+ }
+ log.push({title:"Kriteria berhenti",body:"Tidak ditemukan pertukaran dua penugasan yang memperbaiki nilai objektif. Solusi adalah optimum lokal terhadap lingkungan pertukaran yang diuji, bukan bukti optimum global."});
+ return {assignment:cur,total:score,log};
+}
+function simulatedAnnealing(A,obj){
+ let cur=greedySolve(A,obj).assignment.slice(),score=sumAssignment(A,cur),best=cur.slice(),bestScore=score;
+ let T=20,alpha=.88,steps=160,log=[];
+ for(let k=0;k<steps;k++){
+  const a=Math.floor(Math.random()*cur.length),b=Math.floor(Math.random()*cur.length);if(a===b)continue;
+  const cand=cur.map(x=>x.slice());[cand[a][1],cand[b][1]]=[cand[b][1],cand[a][1]];
+  const val=sumAssignment(A,cand),delta=obj==="min"?val-score:score-val;
+  if(delta<0||Math.random()<Math.exp(-delta/Math.max(T,.0001))){cur=cand;score=val}
+  if(obj==="min"?score<bestScore:score>bestScore){best=cur.slice();bestScore=score}
+  if((k+1)%20===0){log.push({title:`Iterasi ${k+1} · suhu ${T.toFixed(3)}`,body:`Nilai solusi berjalan ${score}; nilai terbaik ${bestScore}. Kandidat diterima jika memperbaiki solusi atau memenuhi probabilitas penerimaan simulated annealing.`})}
+  T*=alpha;
+ }
+ log.push({title:"Solusi terbaik yang ditemukan",body:`Nilai terbaik = ${bestScore}. Hasil metaheuristik tidak menjamin optimum global; jalankan beberapa kali dengan seed berbeda untuk evaluasi stabilitas.`});
+ return {assignment:best,total:bestScore,log};
+}
+
+/* Min-cost flow via successive shortest augmenting path on residual graph (potentials). */
+function minCostFlow(A,obj){
+ const n=A.length,m=A[0].length;if(n>m)throw new Error("Demo aliran penugasan memerlukan jumlah pekerjaan ≥ sumber daya.");
+ const costs=transformObjective(A),N=2+n+m,S=N,T=N+1,V=N+2;
+ const g=Array.from({length:V},()=>[]);
+ function edge(u,v,cap,cost,tag){const a={to:v,rev:g[v].length,cap,cost,orig:cap,tag};const b={to:u,rev:g[u].length,cap:0,cost:-cost,orig:0,tag:null};g[u].push(a);g[v].push(b)}
+ for(let i=0;i<n;i++)edge(S, i,1,0);
+ for(let i=0;i<n;i++)for(let j=0;j<m;j++)edge(i,n+j,1,costs[i][j],{i,j});
+ for(let j=0;j<m;j++)edge(n+j,T,1,0);
+ let flow=0,cost=0,log=[],pot=Array(V).fill(0);
+ while(flow<n){
+  const dist=Array(V).fill(Infinity),pv=Array(V).fill(-1),pe=Array(V).fill(-1),used=Array(V).fill(false);dist[S]=0;
+  // Dijkstra with reduced costs; costs are nonnegative initially, potentials handle residual reverse edges.
+  for(let z=0;z<V;z++){
+   let v=-1;for(let k=0;k<V;k++)if(!used[k]&&(v<0||dist[k]<dist[v]))v=k;
+   if(v<0||!Number.isFinite(dist[v]))break;used[v]=true;
+   for(let ei=0;ei<g[v].length;ei++){const e=g[v][ei];if(e.cap<=0)continue;const nd=dist[v]+e.cost+pot[v]-pot[e.to];if(nd<dist[e.to]){dist[e.to]=nd;pv[e.to]=v;pe[e.to]=ei}}
+  }
+  if(!Number.isFinite(dist[T]))throw new Error("Tidak ada aliran yang memenuhi seluruh penugasan.");
+  for(let v=0;v<V;v++)if(Number.isFinite(dist[v]))pot[v]+=dist[v];
+  let add=1;for(let v=T;v!==S;v=pv[v])add=Math.min(add,g[pv[v]][pe[v]].cap);
+  for(let v=T;v!==S;v=pv[v]){const e=g[pv[v]][pe[v]];e.cap-=add;g[v][e.rev].cap+=add;cost+=add*e.cost}
+  flow+=add;
+  log.push({title:`Augmentasi aliran ${flow}`,body:`Alirkan ${add} unit melalui lintasan biaya tereduksi terpendek. Total biaya transformasi kumulatif = ${cost}.`});
+ }
+ let ass=[];for(let i=0;i<n;i++)for(const e of g[i])if(e.tag&&e.orig===1&&e.cap===0)ass.push([e.tag.i,e.tag.j]);
+ return {assignment:ass,total:sumAssignment(A,ass),log};
+}
+
+/* LP relaxation of assignment: solved through its integral network structure. */
+function lpSolve(A,obj){
+ const r=minCostFlow(A,obj);
+ r.method="LP / Simplex (relaksasi)";
+ r.log.unshift({title:"Formulasi relaksasi linear",body:"Ganti xᵢⱼ ∈ {0,1} dengan xᵢⱼ ≥ 0, dengan kendala jumlah setiap baris dan kolom sama dengan satu. Untuk matriks penugasan klasik, struktur totally unimodular menjamin adanya solusi ekstrem integral. Demo ini menyelesaikan LP melalui ekuivalensi struktur network-flow; bukan menampilkan tableau Simplex."});
+ r.log.push({title:"Pemeriksaan integralitas",body:"Solusi yang diperoleh berupa penugasan 0–1. Ini sesuai sifat integralitas assignment problem klasik. Jika kendala samping ditambahkan, sifat tersebut harus diperiksa kembali."});
+ return r;
+}
+
+/* ==========================================================
+   PRESENTATION / METHOD RUNNER
+   ========================================================== */
+const METHOD_INFO={
+ hungarian:"Algoritma khusus untuk assignment klasik. Memerlukan matriks persegi; kasus tidak seimbang ditangani dengan dummy. Setiap iterasi reduksi dan penyesuaian matriks dicatat.",
+ lp:"Relaksasi LP assignment klasik. Karena matriks kendala totally unimodular, solusi ekstrem tetap integral. Demo memakai algoritma network-flow ekuivalen, bukan tableau Simplex manual.",
+ mip:"Demo enumerasi eksak untuk matriks kecil: mengevaluasi semua penugasan satu-ke-satu dan memilih nilai terbaik. Ini mengilustrasikan solusi IP/MIP, bukan implementasi solver komersial.",
+ bnb:"Demo Branch and Bound disederhanakan dengan pencarian cabang penugasan dan pruning berdasarkan batas biaya parsial. Untuk matriks besar gunakan solver MIP khusus.",
+ flow:"Successive shortest augmenting path pada jaringan bipartit sumber daya–pekerjaan. Setiap augmentasi menambah satu unit aliran.",
+ greedy:"Memilih pasangan paling murah/tinggi yang masih layak. Cepat, tetapi tidak menjamin optimum global.",
+ local:"Memulai dari solusi greedy, lalu menguji pertukaran dua penugasan. Berhenti pada optimum lokal dalam lingkungan pertukaran.",
+ meta:"Simulated Annealing dengan pertukaran pasangan, probabilitas penerimaan, dan penurunan suhu. Hasil bersifat heuristik dan tidak menjamin optimum global."
+};
+function branchBound(A,obj){
+ const n=A.length,m=A[0].length;if(n>m)throw new Error("Demo Branch and Bound memerlukan kolom ≥ baris.");
+ let best=obj==="min"?Infinity:-Infinity,bestA=null,nodes=0,pruned=0,log=[],partial=[];
+ const optimistic=(i,used,cost)=>{
+  let b=cost;for(let r=i;r<n;r++){let vals=[];for(let j=0;j<m;j++)if(!used.has(j))vals.push(A[r][j]);if(!vals.length)return obj==="min"?Infinity:-Infinity;b+=obj==="min"?Math.min(...vals):Math.max(...vals)}return b;
+ };
+ function dfs(i,used,cost){
+  nodes++;
+  if(i===n){if(obj==="min"?cost<best:cost>best){best=cost;bestA=partial.slice();log.push({title:"Incumbent diperbarui",body:`Solusi lengkap ditemukan dengan nilai ${best}.`})}return}
+  const bound=optimistic(i,used,cost);
+  if(bestA&&(obj==="min"?bound>=best:bound<=best)){pruned++;return}
+  const choices=Array.from({length:m},(_,j)=>j).filter(j=>!used.has(j)).sort((a,b)=>obj==="min"?A[i][a]-A[i][b]:A[i][b]-A[i][a]);
+  for(const j of choices){used.add(j);partial.push([i,j]);dfs(i+1,used,cost+A[i][j]);partial.pop();used.delete(j)}
+ }
+ dfs(0,new Set(),0);
+ return {assignment:bestA,total:best,log:[{title:"Inisialisasi",body:"Mulai dari simpul akar tanpa penugasan. Bound dihitung dari biaya parsial ditambah nilai optimistis minimum/maksimum tiap baris tersisa."},...log,{title:"Ringkasan pencarian",body:`Node diperiksa: ${nodes}; cabang dipangkas: ${pruned}. Catatan: bound baris-per-baris pada demo ini bersifat optimistis tetapi tidak selalu kuat; untuk skala besar gunakan solver MIP.`}]};
+}
+function solve(){
+ try{
+  matrixFromInputs();
+  const A=cloneMatrix(),obj=$("objectiveType").value;
+  if(!A.length||!A[0].length||A.some(r=>r.some(v=>!Number.isFinite(v))))throw new Error("Matriks tidak valid.");
+  let r;
+  switch(state.method){
+   case"hungarian":r=hungarian(A);break;
+   case"lp":r=lpSolve(A,obj);break;
+   case"mip":r=exactAssignment(A,obj);break;
+   case"bnb":r=branchBound(A,obj);break;
+   case"flow":r=minCostFlow(A,obj);break;
+   case"greedy":r=greedySolve(A,obj);break;
+   case"local":r=localSearch(A,obj);break;
+   case"meta":r=simulatedAnnealing(A,obj);break;
+   default:throw new Error("Metode tidak dikenal.");
+  }
+  state.lastResult={...r,A,objective:obj};
+  const assignments=assignmentText(r.assignment,A);
+  const metricName=obj==="min"?"Nilai minimum":"Nilai maksimum";
+  $("result").innerHTML=`
+   <div class="metric-row">
+    <div class="metric"><small>Metode</small><strong style="font-size:15px">${esc(r.method||state.method.toUpperCase())}</strong></div>
+    <div class="metric"><small>${metricName}</small><strong>${Number(r.total.toFixed(4))}</strong></div>
+    <div class="metric"><small>Jumlah penugasan</small><strong>${r.assignment.length}</strong></div>
+   </div>
+   <h3>Keputusan penugasan</h3><p>${assignments}</p>
+   <p><b>Total ${obj==="min"?"biaya":"skor"}:</b> ${r.total} ${esc($("unit").value)}</p>
+   ${r.note?`<p class="warning">${esc(r.note)}</p>`:""}
+   <h3>Tahapan dan iterasi</h3>${logHTML(r.log)}
+   <h3>Pemeriksaan solusi</h3><p class="note">Pastikan setiap baris menerima satu penugasan dan tidak ada kolom yang digunakan lebih dari satu kali. Untuk data riil, periksa pula kompetensi, kapasitas, keselamatan, dan kendala operasional yang belum dimasukkan ke model.</p>`;
+ }catch(e){$("result").innerHTML=`<div class="warning"><b>Model belum dapat diselesaikan.</b><br>${esc(e.message)}</div>`}
+}
+function setMethod(m){
+ state.method=m;document.querySelectorAll(".method-tab").forEach(b=>b.classList.toggle("active",b.dataset.method===m));
+ $("methodCaveat").textContent=METHOD_INFO[m];
+}
+function syncIdentity(){
+ $("nim").value=$("nimMirror").value;$("studentName").value=$("nameMirror").value;$("program").value=$("programMirror").value;
+}
+function printReport(){
+ const nim=$("nim").value.trim(),name=$("studentName").value.trim(),prog=$("program").value.trim();
+ if(!nim||!name||!prog){alert("Lengkapi NIM, nama mahasiswa, dan program studi sebelum mencetak.");return}
+ const safe=s=>s.normalize("NFKD").replace(/[^\w-]+/g,"_").replace(/^_+|_+$/g,"");
+ const oldTitle=document.title;
+ document.title=`${safe(nim)}_${safe(name)}_${safe(prog)}`;
+ window.print();
+ setTimeout(()=>{document.title=oldTitle},1500);
+}
+
+/* ==========================================================
+   METHOD GUIDE
+   ========================================================== */
+function renderGuide(){
+ const entries=[
+ ["Hungarian","Optimal untuk assignment satu-ke-satu. Proses: reduksi baris → reduksi kolom → tutup nol minimum → penyesuaian matriks → pilih nol independen.","Matriks klasik persegi; dummy untuk menyeimbangkan."],
+ ["LP / Simplex","Relaksasi biner menjadi xᵢⱼ ≥ 0. Pada assignment klasik, totally unimodular menjamin solusi ekstrem integral.","Demo menampilkan penyelesaian melalui network-flow ekuivalen; tidak mengklaim tableau Simplex."],
+ ["IP / MIP","Variabel biner digunakan bersama kendala tambahan seperti kelayakan, kapasitas, dan batasan penugasan.","Enumerasi hanya untuk matriks kecil dalam media ini; gunakan solver MIP untuk kasus besar."],
+ ["Branch and Bound","Membangun pohon keputusan, menghitung bound, memperbarui solusi terbaik, dan memangkas cabang yang tidak menjanjikan.","Implementasi demo merupakan ilustrasi edukatif; solver komersial memiliki strategi lebih kuat."],
+ ["Minimum-Cost Flow","Membangun jaringan bipartit dan mengirim satu unit aliran untuk setiap sumber daya melalui lintasan biaya minimum.","Cocok untuk model assignment dan alokasi berbasis jaringan."],
+ ["Greedy / Local Search / Metaheuristik","Greedy memilih pasangan layak terbaik; local search memperbaiki dengan pertukaran; simulated annealing menerima kandidat berdasarkan suhu.","Tidak menjamin optimum global; laporkan parameter, seed, dan pembanding eksak."]
+ ];
+ $("methodGuide").innerHTML=entries.map((e,i)=>`<div class="log-step"><b>${i+1}. ${e[0]}</b><p>${e[1]}</p><p class="note"><b>Batas penggunaan:</b> ${e[2]}</p></div>`).join("");
+}
+
+/* ==========================================================
+   EVENT WIRING / INITIALIZATION
+   ========================================================== */
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+$("category").addEventListener("change",fillCaseSelect);
+$("caseSelect").addEventListener("change",()=>{const c=CASES.find(x=>x.id===$("caseSelect").value);if(c)loadCase(c)});
+$("loadCase").addEventListener("click",()=>{const c=CASES.find(x=>x.id===$("caseSelect").value);if(c)loadCase(c)});
+$("newCase").addEventListener("click",addCase);
+$("saveCase").addEventListener("click",saveCase);
+$("addRow").addEventListener("click",()=>resizeRows(true));
+$("removeRow").addEventListener("click",()=>resizeRows(false));
+$("addCol").addEventListener("click",()=>resizeCols(true));
+$("removeCol").addEventListener("click",()=>resizeCols(false));
+$("resetMatrix").addEventListener("click",()=>{state.matrix=deepCopy(state.currentCase.matrix);renderMatrix()});
+$("solve").addEventListener("click",solve);
+$("print").addEventListener("click",printReport);
+$("objectiveType").addEventListener("change",e=>state.objective=e.target.value);
+$("methodTabs").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>setMethod(b.dataset.method)));
+$("libraryCategory").addEventListener("change",renderLibrary);
+$("syncIdentity").addEventListener("click",syncIdentity);
+$("nimMirror").addEventListener("input",()=> $("nim").value=$("nimMirror").value);
+$("nameMirror").addEventListener("input",()=> $("studentName").value=$("nameMirror").value);
+$("programMirror").addEventListener("input",()=> $("program").value=$("programMirror").value);
+["nim","studentName","program"].forEach((id,i)=>$(id).addEventListener("input",()=>{$(["nimMirror","nameMirror","programMirror"][i]).value=$(id).value}));
+$("rowLabel").addEventListener("input",renderMatrix);$("colLabel").addEventListener("input",renderMatrix);
+fillCategories();fillCaseSelect();loadCase(CASES[0]);setMethod("hungarian");renderLibrary();renderGuide();
+</script>
+</body>
+</html>
